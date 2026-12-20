@@ -1,0 +1,45 @@
+PROMPT CHUẨN GỬI AISTUDIO — APP "BÉ HỌC TIẾNG ANH — SÁCH TƯƠNG TÁC"
+(Copy toàn bộ phần dưới đây, dán vào aistudio kèm source từ repo GitHub của app này)
+
+============================================================
+Hãy đóng gói source web đính kèm (index.html) thành app Android hoàn chỉnh để đăng Google Play. Đây là app MỚI riêng, không phải bản cập nhật của app Bé Tập Nói. Yêu cầu cụ thể:
+
+1. BỌC WEBVIEW
+- Load index.html từ assets của app (offline 100%, không cần mạng; toàn bộ ảnh và giọng đọc đã nhúng sẵn trong index.html).
+- Giữ nguyên toàn bộ file, KHÔNG sửa nội dung/logic của index.html.
+- App chạy dọc màn hình (portrait) làm chính, xoay ngang vẫn xem được không vỡ giao diện; fullscreen, ẩn thanh trạng thái.
+- Bật JavaScript, DOM storage (localStorage), cho phép phát audio tự động sau tương tác chạm.
+- Nút Back của Android: quay lại trang trước trong sách; ở trang bìa thì thoát app.
+- Dùng icon app-icon-512.png làm icon app. Tên app: "Bé Học Tiếng Anh — Sách Tương Tác".
+- applicationId MỚI riêng cho app này, versionCode bắt đầu từ 1, versionName 1.0.
+
+2. GOOGLE PLAY BILLING (BẮT BUỘC — phần quan trọng nhất)
+- Thêm thư viện Play Billing mới nhất, quyền com.android.vending.BILLING.
+- Sản phẩm mua trong app: mã `be_hoc_tieng_anh_full_39k`, loại non-consumable (mua một lần, dùng trọn đời), giá 39.000đ. Sản phẩm này tôi sẽ tự tạo trên Play Console.
+- Tạo cầu nối JavaScript tên `AndroidBilling` với 2 hàm để trang web gọi:
+  * AndroidBilling.purchase(productId) — mở luồng thanh toán Google Play cho sản phẩm đó.
+  * AndroidBilling.restorePurchases() — kiểm tra các giao dịch đã mua.
+- Khi mua thành công hoặc khôi phục thấy đã sở hữu sản phẩm: gọi window.onPurchaseSuccess() trong WebView (trang web sẽ tự mở khóa toàn bộ sách). Trang cũng có window.onPurchaseRestored() tương đương.
+- Khi mua thất bại/hủy: gọi window.onPurchaseFailed().
+- Khi app khởi động: tự kiểm tra giao dịch đã sở hữu; nếu đã mua be_hoc_tieng_anh_full_39k thì gọi window.onPurchaseSuccess() ngay (cài lại app vẫn mở khóa).
+- Xác nhận (acknowledge) mọi giao dịch thành công. KHÔNG tự mở khóa khi chưa có giao dịch thật. KHÔNG chế độ test/sandbox mở khóa giả trong bản release.
+
+3. QUY ĐỊNH APP TRẺ EM
+- App dành cho trẻ em: không quảng cáo, không thu thập dữ liệu cá nhân, không link ra ngoài, không chat.
+- Khai báo trên Play: đối tượng trẻ em (Made for Kids / Families), nội dung giáo dục.
+
+4. KIỂM TRA TRƯỚC KHI BÀN GIAO
+- Mở app: trang bìa hiện 8 nhóm từ; mở được 2 nhóm miễn phí (Hand Actions, Ways to Drink), chạm thẻ nghe được phát âm, lật trang được, chơi được cả 2 trò chơi (Nghe và chạm đúng hình; Nối cặp) kèm giọng hướng dẫn.
+- Chạm nhóm có ổ khóa → hiện màn hình mở khóa 39.000đ → bấm "Mở khóa toàn bộ sách" → mở được luồng thanh toán Google Play.
+- Mua thử bằng tài khoản license tester → mua xong mở hết 8 nhóm/72 từ; xóa app cài lại → vẫn mở khóa.
+- Âm thanh (phát âm tiếng Anh, giọng hướng dẫn tiếng Việt) phát được; xoay ngang dọc không vỡ giao diện; các nút chạm được bằng ngón tay trên màn hình điện thoại dọc.
+
+Bàn giao: file AAB ký release + hướng dẫn ngắn các bước tôi cần làm trên Play Console (tạo sản phẩm be_hoc_tieng_anh_full_39k giá 39.000đ, khai báo trẻ em, chính sách quyền riêng tư).
+============================================================
+
+PHẦN CHỊ TỰ LÀM TRÊN PLAY CONSOLE (sau khi aistudio trả file AAB):
+1. Tạo app mới, tải AAB lên bản thử nghiệm nội bộ trước.
+2. Kiếm tiền → Sản phẩm → Sản phẩm trong ứng dụng → Tạo sản phẩm: mã be_hoc_tieng_anh_full_39k, tên "Mở khóa toàn bộ sách", giá 39.000đ, kích hoạt.
+3. Khai báo: đối tượng trẻ em, không quảng cáo, an toàn dữ liệu (không thu thập dữ liệu), xếp loại nội dung.
+4. Thêm tài khoản license tester (dùng email phụ, không dùng email chủ Play Console) để test mua 39.000đ (không trừ tiền thật).
+5. Test: mua → mở khóa hết 8 nhóm; cài lại → tự mở khóa. Đạt rồi mới gửi xét duyệt.
