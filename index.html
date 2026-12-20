@@ -32,10 +32,14 @@ html,body{margin:0;padding:0;color:var(--ink);
     radial-gradient(500px 300px at 50% 110%, #E4F6D8 0 60%, transparent 61%),
     var(--cream);
   min-height:100vh;
+  min-height:100dvh;
   overflow-x: hidden;
   -webkit-font-smoothing:antialias;
   -moz-osx-font-smoothing:grayscale;
 }
+
+body{--safe-top:max(env(safe-area-inset-top,0px),var(--top-padding,0px));--safe-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body.sheet-open{overflow:hidden}
 
 /* floating blobs */
 body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(60px);opacity:0.45;pointer-events:none;z-index:-1}
@@ -55,7 +59,7 @@ body::after{width:320px;height:320px;background:radial-gradient(circle,#FFE9F2 0
 /* hint piano keys hidden */
 .piano-keys{display:none}
 
-#app{max-width:620px;margin:0 auto;padding:12px 14px calc(22px + env(safe-area-inset-bottom));width:min(100%,620px)}
+#app{max-width:620px;margin:0 auto;width:min(100%,620px);min-height:100vh;min-height:100dvh;padding:calc(var(--safe-top) + 12px) calc(14px + env(safe-area-inset-right,0px)) calc(var(--safe-bottom) + 28px) calc(14px + env(safe-area-inset-left,0px))}
 header.top{text-align:center;padding:10px 0 6px;position:relative;z-index:3}
 header.top h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-0.5px;
   background:linear-gradient(135deg,var(--ink) 0%,var(--red-d) 100%);
@@ -97,7 +101,7 @@ header.top p{margin:5px 0 0;color:var(--muted);font-size:14.5px;font-weight:500}
 
 .topbar{display:flex;align-items:center;gap:10px;margin-top:6px}
 .backbtn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--soft);
-  border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;min-height:44px;
+  border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;min-height:48px;
   box-shadow:var(--lift-hit);transition:transform .08s ease,box-shadow .08s ease;position:relative;overflow:hidden}
 .backbtn::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% -20%,rgba(255,255,255,0.75) 0 60%,transparent 61%);pointer-events:none;border-radius:inherit}
 .backbtn:active{transform:scale(.97);box-shadow:var(--base)}
@@ -243,7 +247,7 @@ header.top p{margin:5px 0 0;color:var(--muted);font-size:14.5px;font-weight:500}
   .gcard .gt{font-size:15.5px}
   .topbar{gap:8px}
   .playall{padding:11px 14px;font-size:16px;min-height:48px}
-  .backbtn{padding:7px 13px;font-size:14px;min-height:44px}
+  .backbtn{padding:7px 13px;font-size:14px;min-height:48px}
   .banner{padding:7px 14px;font-size:15px}
   header.top h1{font-size:28px}
 }
@@ -258,7 +262,7 @@ header.top p{margin:5px 0 0;color:var(--muted);font-size:14.5px;font-weight:500}
 /* landscape phones */
 @media (max-height:420px) and (orientation:landscape),
        (max-width:420px) and (min-aspect-ratio:21/9){
-  #app{padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  #app{padding:calc(var(--safe-top) + 8px) calc(10px + env(safe-area-inset-right,0px)) calc(var(--safe-bottom) + 20px) calc(10px + env(safe-area-inset-left,0px))}
   .grid{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
   .cell .stage{height:82px}
   .cell img{width:82px;height:82px}
@@ -269,7 +273,7 @@ header.top p{margin:5px 0 0;color:var(--muted);font-size:14.5px;font-weight:500}
   .gcard img{width:78px;height:78px}
   header.top h1{font-size:23px}
   .topbar{gap:7px}
-  .playall{padding:10px 16px;font-size:16px;min-height:44px}
+  .playall{padding:10px 16px;font-size:16px;min-height:48px}
   .banner{margin:10px auto 2px;padding:7px 14px;font-size:14px}
   .cell .stage{height:72px}
   .cell img{width:72px;height:72px}
@@ -444,12 +448,12 @@ header.top p{margin:5px 0 0;color:var(--muted);font-size:14.5px;font-weight:500}
 .lockbadge{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#FFB020,#FF8A3D);color:#fff;font-size:11px;font-weight:900;padding:5px 10px;border-radius:999px;z-index:2;box-shadow:0 4px 10px rgba(255,138,61,.35)}
 .freebadge{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#3E9B4F,#2C7038);color:#fff;font-size:11px;font-weight:900;padding:5px 10px;border-radius:999px;z-index:2}
 .gcard.locked img{filter:saturate(.55)}
-.unlock-banner{margin-top:16px;background:linear-gradient(120deg,#6C4CF1,#9B5CFF 55%,#0FB5A6);color:#fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 12px 26px rgba(108,76,241,.25);cursor:pointer}
+.unlock-banner{margin-top:16px;background:linear-gradient(120deg,#6C4CF1,#9B5CFF 55%,#0FB5A6);color:#fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 12px 26px rgba(108,76,241,.25);cursor:pointer;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .unlock-banner b{font-size:17px}
 .unlock-banner span{display:block;font-size:13px;opacity:.92;margin-top:3px}
-.wordchips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
+.wordchips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 2px 4px}
 .wordchips::-webkit-scrollbar{display:none}
-.wordchips button{flex:none;background:#fff;border:2px solid var(--soft);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}
+.wordchips button{flex:none;background:#fff;border:2px solid var(--soft);border-radius:999px;padding:10px 14px;font-weight:800;font-size:13.5px;color:var(--ink);cursor:pointer;min-height:48px;font-family:inherit}
 .wordchips button.on{background:var(--gold);border-color:#E8A100}
 .pagenav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
 .pagenav .navbtn{width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid var(--soft);font-size:22px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:var(--lift-hit)}
@@ -464,7 +468,7 @@ header.top p{margin:5px 0 0;color:var(--muted);font-size:14.5px;font-weight:500}
 .grid.page .word{font-size:21px}
 .grid.page .mean{font-size:14.5px}
 .gamebtns{display:flex;gap:10px;margin-top:14px}
-.gamebtn{flex:1;border:none;border-radius:18px;padding:14px 8px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.gamebtn{flex:1;border:none;border-radius:18px;padding:14px 8px;font-size:15px;font-weight:900;color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 rgba(0,0,0,.18);min-height:58px;line-height:1.25}
 .gamebtn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .gamebtn.listen{background:linear-gradient(135deg,#2D9CDB,#1B6FB8)}
 .gamebtn.match{background:linear-gradient(135deg,#9B5CFF,#6C4CF1)}
@@ -478,7 +482,7 @@ header.top p{margin:5px 0 0;color:var(--muted);font-size:14.5px;font-weight:500}
 .gcell.bad{animation:shake .4s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .stars{font-size:26px;letter-spacing:3px;margin-top:10px;min-height:34px}
-.replay{margin-top:12px;background:var(--red);color:#fff;border:none;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 var(--red-d)}
+.replay{margin-top:12px;background:var(--red);color:#fff;border:none;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 var(--red-d);min-height:52px}
 .flip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .flip{aspect-ratio:3/4;perspective:600px;cursor:pointer}
 .flip-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
@@ -489,17 +493,22 @@ header.top p{margin:5px 0 0;color:var(--muted);font-size:14.5px;font-weight:500}
 .flip-front img{width:100%;height:100%;object-fit:contain}
 .flip-front .fw{font-weight:900;font-size:16px;color:var(--ink);text-align:center;line-height:1.2}
 .flip.done .flip-front{border-color:#3E9B4F;background:#EAF7EE}
-.bigbtn{display:inline-block;margin-top:14px;background:#3E9B4F;color:#fff;border:none;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 #2C7038}
+.bigbtn{display:inline-block;margin-top:14px;background:#3E9B4F;color:#fff;border:none;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 #2C7038;min-height:52px}
 .bigbtn.alt{background:#fff;color:var(--ink);border:2px solid var(--soft);box-shadow:var(--lift-hit)}
-.paywall{position:fixed;inset:0;background:rgba(20,24,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:60}
+.paywall{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;background:rgba(20,24,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:calc(var(--safe-top) + 12px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 .paywall.open{display:flex}
-.paywall-card{background:#fff;width:min(100%,560px);border-radius:26px 26px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));text-align:center;animation:fadeUp .3s ease both;max-height:92dvh;overflow-y:auto}
+.paywall-card{background:#fff;width:min(100%,560px);border-radius:26px 26px 0 0;padding:22px 20px 0;text-align:center;max-height:min(92dvh,calc(100dvh - var(--safe-top) - 12px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-bottom:12px}
+.paywall.open .paywall-card{animation:sheetUp .28s ease both}
+@keyframes sheetUp{from{opacity:.6;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.paywall.open .paywall-card{animation:none}}
 .paywall-card h3{margin:0;font-size:21px}
 .paywall-card .price{font-size:34px;font-weight:900;color:var(--red-d);margin-top:6px}
 .paywall-card .price small{font-size:14px;color:var(--muted);font-weight:700}
-.paywall-card ul{text-align:left;font-size:14.5px;line-height:1.9;margin:12px auto 4px;max-width:340px;padding-left:20px}
-.paywall-card .buybtn{display:block;width:100%;margin-top:14px;background:var(--red);color:#fff;border:none;border-radius:999px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 var(--red-d)}
-.paywall-card .ghostbtn{display:block;width:100%;margin-top:9px;background:#fff;color:var(--ink);border:2px solid var(--soft);border-radius:999px;padding:12px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.paywall-card ul{text-align:left;font-size:14.5px;line-height:1.85;margin:12px auto 4px;max-width:340px;padding-left:20px}
+.paywall-actions{position:sticky;bottom:0;margin:14px -20px 0;padding:12px 20px calc(var(--safe-bottom) + 20px);background:#fff;border-top:1px solid #F1E4C3;box-shadow:0 -10px 24px rgba(27,42,91,.08);z-index:2}
+.paywall-card .buybtn{display:block;width:100%;background:var(--red);color:#fff;border:none;border-radius:999px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 var(--red-d);min-height:54px}
+.paywall-secondary{display:flex;gap:9px;margin-top:10px}
+.paywall-card .ghostbtn{flex:1;background:#fff;color:var(--ink);border:2px solid var(--soft);border-radius:999px;padding:11px 8px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;min-height:50px;line-height:1.2}
 .paywall-card .small{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
 .foot .relock{color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px}
 
@@ -558,10 +567,14 @@ header.top p{margin:5px 0 0;color:var(--muted);font-size:14.5px;font-weight:500}
     <li>Không quảng cáo, không thu phí hằng tháng</li>
     <li>Sắp tới có thêm gói cụm từ cơ bản và động từ bất quy tắc</li>
   </ul>
-  <button class="buybtn" id="buyBtn">Mở khóa toàn bộ sách · 39.000đ</button>
-  <button class="ghostbtn" id="restoreBtn">Khôi phục mua hàng</button>
-  <button class="ghostbtn" id="paywallClose">Để sau</button>
-  <div class="small">Thanh toán qua Google Play. Mua một lần, dùng trọn đời trên tài khoản Google của bạn. Đã mua rồi thì bấm Khôi phục mua hàng.</div>
+  <div class="paywall-actions">
+    <button class="buybtn" id="buyBtn">Mở khóa toàn bộ sách · 39.000đ</button>
+    <div class="paywall-secondary">
+      <button class="ghostbtn" id="restoreBtn">Khôi phục mua hàng</button>
+      <button class="ghostbtn" id="paywallClose">Để sau</button>
+    </div>
+    <div class="small">Thanh toán qua Google Play. Mua một lần, dùng trọn đời trên tài khoản Google của bạn. Đã mua rồi thì bấm Khôi phục mua hàng.</div>
+  </div>
 </div></div>
 
 <script>
@@ -655,8 +668,8 @@ function groupLocked(g){ return !isUnlocked() && !FREE_GROUPS.includes(g.id); }
 window.onPurchaseSuccess=function(){ setUnlocked(true); closePaywall(); renderHome(); };
 window.onPurchaseRestored=function(){ setUnlocked(true); closePaywall(); renderHome(); };
 window.onPurchaseFailed=function(){};
-function openPaywall(){ document.getElementById('paywall').classList.add('open'); }
-function closePaywall(){ document.getElementById('paywall').classList.remove('open'); }
+function openPaywall(){ const pw=document.getElementById('paywall'); pw.classList.add('open'); document.body.classList.add('sheet-open'); const card=pw.querySelector('.paywall-card'); if(card) card.scrollTop=0; }
+function closePaywall(){ document.getElementById('paywall').classList.remove('open'); document.body.classList.remove('sheet-open'); }
 
 function renderHome(){
   homeGrid.innerHTML='';
